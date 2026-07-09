@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Z flow｜肌流 預約表單</title>
+    <meta
+      name="description"
+      content="Z flow｜肌流運動按摩工作室預約表單，選擇服務時長、希望日期與希望時段，整理預約內容後傳送到官方 LINE。"
+    >
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="hero" aria-labelledby="page-title">
+        <div class="brand-mark" aria-hidden="true">Z</div>
+        <p class="eyebrow">Sports Massage Studio</p>
+        <h1 id="page-title">Z flow｜肌流</h1>
+        <p class="hero-copy">
+          先留下你希望的時間與身體狀況，我們會透過官方帳號協助確認最適合的放鬆安排。
+        </p>
+      </section>
+
+      <form class="booking-form" id="bookingForm">
+        <section class="form-section" aria-labelledby="service-title">
+          <div class="section-heading">
+            <span>01</span>
+            <h2 id="service-title">選擇服務</h2>
+          </div>
+
+          <div class="service-list" role="radiogroup" aria-label="服務項目">
+            <label class="service-card">
+              <input type="radio" name="service" value="30 分鐘局部放鬆" required>
+              <span class="service-time">30 分鐘</span>
+              <span class="service-name">局部放鬆</span>
+              <small>適合單一部位緊繃、時間較短的整理。</small>
+            </label>
+            <label class="service-card">
+              <input type="radio" name="service" value="60 分鐘上半身或下半身">
+              <span class="service-time">60 分鐘</span>
+              <span class="service-name">上半身或下半身</span>
+              <small>針對肩頸背、腰臀腿等區域做完整放鬆。</small>
+            </label>
+            <label class="service-card">
+              <input type="radio" name="service" value="90 分鐘全身重點調整">
+              <span class="service-time">90 分鐘</span>
+              <span class="service-name">全身重點調整</span>
+              <small>以全身平衡為主，再加強主要區域。</small>
+            </label>
+            <label class="service-card">
+              <input type="radio" name="service" value="120 分鐘深層分層放鬆">
+              <span class="service-time">120 分鐘</span>
+              <span class="service-name">深層分層放鬆</span>
+              <small>適合想慢慢整理多個部位、需要較完整陪伴。</small>
+            </label>
+          </div>
+        </section>
+
+        <section class="form-section" aria-labelledby="time-title">
+          <div class="section-heading">
+            <span>02</span>
+            <h2 id="time-title">希望時間</h2>
+          </div>
+
+          <div class="field-grid two">
+            <label class="field">
+              <span>希望日期</span>
+              <input type="date" id="date" name="date" required>
+            </label>
+            <label class="field">
+              <span>希望時段</span>
+              <select id="time" name="time" required>
+                <option value="">請選擇</option>
+                <option>上午 10:00-12:00</option>
+                <option>下午 13:00-15:00</option>
+                <option>下午 15:00-17:00</option>
+                <option>晚上 18:00-20:00</option>
+                <option>晚上 20:00 後</option>
+                <option>都可以，請協助安排</option>
+              </select>
+            </label>
+          </div>
+        </section>
+
+        <section class="form-section" aria-labelledby="info-title">
+          <div class="section-heading">
+            <span>03</span>
+            <h2 id="info-title">預約資料</h2>
+          </div>
+
+          <div class="field-grid two">
+            <label class="field">
+              <span>姓名</span>
+              <input type="text" id="name" name="name" autocomplete="name" placeholder="請輸入姓名" required>
+            </label>
+            <label class="field">
+              <span>電話</span>
+              <input
+                type="tel"
+                id="phone"
+                name="phone"
+                autocomplete="tel"
+                inputmode="tel"
+                placeholder="09xx xxx xxx"
+                required
+              >
+            </label>
+          </div>
+
+          <fieldset class="choice-group">
+            <legend>是否第一次來</legend>
+            <label><input type="radio" name="firstVisit" value="第一次來" required><span>第一次來</span></label>
+            <label><input type="radio" name="firstVisit" value="來過"><span>來過</span></label>
+          </fieldset>
+
+          <div class="range-grid">
+            <label class="range-field">
+              <span>怕痛程度 <b id="painValue">3</b>/5</span>
+              <input type="range" id="pain" name="pain" min="1" max="5" value="3">
+            </label>
+            <label class="range-field">
+              <span>怕癢程度 <b id="tickleValue">3</b>/5</span>
+              <input type="range" id="tickle" name="tickle" min="1" max="5" value="3">
+            </label>
+          </div>
+
+          <label class="field">
+            <span>主要想舒緩部位</span>
+            <textarea
+              id="bodyArea"
+              name="bodyArea"
+              rows="3"
+              placeholder="例如：肩頸、下背、臀腿、小腿外側..."
+              required
+            ></textarea>
+          </label>
+
+          <label class="field">
+            <span>是否有開刀或受傷史</span>
+            <textarea
+              id="history"
+              name="history"
+              rows="3"
+              placeholder="若沒有可填無；若有，請簡單說明部位與大約時間。"
+              required
+            ></textarea>
+          </label>
+
+          <label class="field">
+            <span>備註</span>
+            <textarea
+              id="notes"
+              name="notes"
+              rows="3"
+              placeholder="想補充的生活型態、運動習慣、力道偏好或可配合時間。"
+            ></textarea>
+          </label>
+        </section>
+
+        <button class="submit-button" type="submit">產生預約內容</button>
+      </form>
+
+      <section class="summary-panel" id="summaryPanel" hidden aria-live="polite">
+        <div class="section-heading">
+          <span>04</span>
+          <h2>整理好的預約內容</h2>
+        </div>
+        <pre id="summaryText"></pre>
+        <div class="action-row">
+          <button class="secondary-button" id="copyButton" type="button">複製預約內容</button>
+          <button class="line-button" id="lineButton" type="button">傳送到官方 LINE</button>
+        </div>
+        <p class="status-message" id="statusMessage" role="status"></p>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
